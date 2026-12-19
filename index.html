@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Tulip For You 🌷</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle, #382044, #100d20 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Georgia, serif;
+    color: white;
+}
+
+h1 {
+    font-size: 35px;
+    color: #ffb5d2;
+    text-shadow: 0 0 20px #ff5caa;
+    margin-bottom: 25px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff5caa; }
+    to { text-shadow: 0 0 30px #ff9bc9; }
+}
+
+.flower {
+    position: relative;
+    width: 180px;
+    height: 300px;
+    animation: sway 3s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
+.stem {
+    position: absolute;
+    width: 9px;
+    height: 180px;
+    background: linear-gradient(to right, #176b36, #65bd65);
+    left: 86px;
+    top: 115px;
+    border-radius: 10px;
+}
+
+.leaf {
+    position: absolute;
+    width: 85px;
+    height: 35px;
+    background: linear-gradient(135deg, #42a85c, #12532d);
+    border-radius: 100% 0 100% 0;
+    top: 205px;
+}
+
+.leaf.left {
+    left: 8px;
+    transform: rotate(20deg);
+}
+
+.leaf.right {
+    right: 3px;
+    transform: rotate(65deg) scaleX(-1);
+}
+
+.petal {
+    position: absolute;
+    top: 35px;
+    width: 55px;
+    height: 100px;
+    background: linear-gradient(to top, #e82c78, #ff9ac5);
+    border-radius: 50% 50% 35% 35%;
+    box-shadow: 0 0 20px #ff5a9d;
+}
+
+.petal.left {
+    left: 38px;
+    transform: rotate(-25deg);
+}
+
+.petal.right {
+    right: 38px;
+    transform: rotate(25deg);
+}
+
+.petal.center {
+    left: 62px;
+    top: 15px;
+    height: 120px;
+    width: 58px;
+    z-index: 2;
+    background: linear-gradient(to top, #ec347e, #ffcee0);
+}
+
+.petal::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 65%;
+    background: rgba(255,255,255,0.2);
+    left: 50%;
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 19px;
+    color: #ffd1e5;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #e94e91;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #e94e91;
+}
+
+button:hover {
+    background: #ff77b2;
+    transform: scale(1.05);
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: #ff83bd;
+    animation: float 7s linear infinite;
+    opacity: 0;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>A Tulip For You 🌷</h1>
+
+<div class="flower">
+    <div class="petal left"></div>
+    <div class="petal right"></div>
+    <div class="petal center"></div>
+
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+</div>
+
+<div class="message">
+    "Just like this tulip,<br>
+    you make my world beautiful. I LOVE YOU HON❤️"
+</div>
+<audio id="bgMusic" loop>
+    <source src="./walang iba.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">
+    ♫ Play This Music Hon 
+</button>
+
+
+<script>
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+
+const bgMusic = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+let isPlaying = false;
+
+async function toggleMusic() {
+    if (!isPlaying) {
+        try {
+            bgMusic.volume = 0.7;
+            await bgMusic.play();
+
+            isPlaying = true;
+            musicBtn.innerHTML = "♫ Pause Music";
+        } catch (error) {
+            console.error("Audio playback error:", error);
+            alert("Cannot play music. Check your MP3 file.");
+        }
+    } else {
+        bgMusic.pause();
+
+        isPlaying = false;
+        musicBtn.innerHTML = "♫ Play Music";
+    }
+}
+
+// Keep button synchronized if audio ends or is paused.
+bgMusic.addEventListener("ended", () => {
+    isPlaying = false;
+    musicBtn.innerHTML = "♫ Play Music";
+});
+</script>
+
+</body>
+</html>
